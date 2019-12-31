@@ -1,4 +1,4 @@
-> Welcome to the trod wiki! 👏👏👏
+> Welcome to the trod wiki 👏👏👏!
 
 ## Introduction
 
@@ -8,5 +8,5 @@ $ pip install trod
 
 ## Quickstart
 
-- [English](/README.rst)]
-- [[简体中文](/README.cn.rst)]
+- [English](/README.rst)
+- [简体中文](/README.cn.rst)
