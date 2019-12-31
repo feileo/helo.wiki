@@ -1,6 +1,4 @@
 # Trod 😎
 
-- [Introduction](/Introduction)
-- [Quickstart](/Quickstart)
-   * [English](/)
-   * [简体中文](/)
+- [Introduction](/at7h/trod/wiki#Introduction)
+- [Quickstart](/at7h/trod/wiki#quickstart)
