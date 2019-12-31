@@ -1,4 +1,4 @@
 # Trod 😎
 
-- **[Introduction](/at7h/trod/wiki#Introduction)**
+- **[Installation](/at7h/trod/wiki#installation)**
 - **[Quickstart](/at7h/trod/wiki#quickstart)**
