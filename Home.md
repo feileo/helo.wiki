@@ -2,8 +2,13 @@ Welcome to the trod quick start!
 
 ## Introduction
 
-pass
+```console
+    $ pip install trod
+```
 
-## Users
+## Basic Examples
 
-🌎 [[English](/README.rst)] ∙ [[简体中文](/README.cn.rst)]
+## Quickstart
+
+- [English](/README.rst)]
+- [[简体中文](/README.cn.rst)]
