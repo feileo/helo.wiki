@@ -14,6 +14,7 @@ Install from source:
 $ git clone https://github.com/at7h/trod.git
 $ cd trod
 $ python setup.py install
+```
 
 ## Quickstart
 
