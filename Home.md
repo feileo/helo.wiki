@@ -1,6 +1,6 @@
 > Welcome to the trod wiki 👏👏👏!
 
-## Introduction
+## Installation
 
 ```console
 $ pip install trod
