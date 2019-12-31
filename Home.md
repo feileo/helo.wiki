@@ -23,4 +23,4 @@ $ python setup.py install
 
 ## Examples
 
-- [Basic Examples](/at7h/trod/wiki/examples)
+- [Basis](/at7h/trod/wiki/examples)
