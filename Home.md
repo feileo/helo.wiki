@@ -1,12 +1,10 @@
-Welcome to the trod quick start!
+> Welcome to the trod wiki! 👏👏👏
 
 ## Introduction
 
 ```console
-    $ pip install trod
+$ pip install trod
 ```
-
-## Basic Examples
 
 ## Quickstart
 
