@@ -2,9 +2,18 @@
 
 ## Installation
 
+Using pip:
+
 ```console
 $ pip install trod
 ```
+
+Install from source:
+
+```console
+$ git clone https://github.com/at7h/trod.git
+$ cd trod
+$ python setup.py install
 
 ## Quickstart
 
