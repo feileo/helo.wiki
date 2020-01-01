@@ -1,5 +1,3 @@
-# Trod Quickstart
-
 🌟 **Trod** is a low-level simple asynchronous ORM using Python [asyncio]([asyncio](https://docs.python.org/3.7/library/asyncio.html)).
 
 [Trod](https://github.com/at7h/trod) can help you easily build expressive common SQL statements in your asynchronous applications.
