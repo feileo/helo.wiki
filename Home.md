@@ -19,6 +19,8 @@ $ git clone https://github.com/at7h/trod.git
 ```
 
 Once you have a copy of the source, you can install it with:
+
+```console
 $ cd trod
 $ python setup.py install
 ```
