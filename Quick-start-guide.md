@@ -17,7 +17,7 @@ You only need to use friendly object-oriented APIs to manipulate data without ca
 * `db` module mainly creates and maintains a global database connection pool and provides related APIs for executing SQL statements and retrieving data
 * `types` module provides support for all available types (field, index, fun, etc.) and logical operation expressions for model declarations
 
-The first step when using [trod](https://github.com/at7h/trod) is to introduce the `Trod` class and instantiate a global variable, assuming (usually) it is called `db`：
+Using [trod](https://github.com/at7h/trod), first, you should import the `Trod` class and instantiate a global variable, assuming (usually) that it is called `db`:
 
 ```py
 from trod import Trod
