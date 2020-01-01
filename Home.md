@@ -2,7 +2,7 @@ Welcome to the trod wiki 👏👏👏!
 
 ## Installation
 
-### Stable release
+#### Stable release:
 
 To install trod, run this command in your terminal:
 
@@ -10,7 +10,7 @@ To install trod, run this command in your terminal:
 $ pip install trod
 ```
 
-### From sources
+#### From sources:
 
 You can clone the public repository:
 
