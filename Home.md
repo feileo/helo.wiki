@@ -1,4 +1,4 @@
-> Welcome to the trod wiki 👏👏👏!
+Welcome to the trod wiki 👏👏👏!
 
 ## Installation
 
