@@ -32,4 +32,4 @@ $ python setup.py install
 
 ## Examples
 
-- [Basic](/at7h/trod/wiki/examples)
+- [Basic](/at7h/trod/wiki/Basic-Examples)
