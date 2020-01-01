@@ -2,16 +2,23 @@ Welcome to the trod wiki 👏👏👏!
 
 ## Installation
 
-Using pip:
+### Stable release
+
+To install trod, run this command in your terminal:
 
 ```console
 $ pip install trod
 ```
 
-Install from source:
+### From sources
+
+You can clone the public repository:
 
 ```console
 $ git clone https://github.com/at7h/trod.git
+```
+
+Once you have a copy of the source, you can install it with:
 $ cd trod
 $ python setup.py install
 ```
