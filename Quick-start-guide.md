@@ -1,4 +1,4 @@
-🌟 **Trod** is a low-level simple asynchronous ORM using Python [asyncio]([asyncio](https://docs.python.org/3.7/library/asyncio.html)).
+🌟 **Trod** is a low-level simple asynchronous ORM using Python [asyncio]([asyncio](https://docs.python.org/3.7/library/asyncio.html)). It is very intuitive and easy to use.
 
 [Trod](https://github.com/at7h/trod) can help you easily build expressive common SQL statements in your asynchronous applications.
 You only need to use friendly object-oriented APIs to manipulate data without caring about the details of SQL statement writing and data processing. Suitable for scenarios where the business logic structure is relatively simple and has a certain amount of concurrency.
@@ -27,9 +27,7 @@ db = Trod()
 
 # Model Definition
 
-Defining a model using trod is simple, just inherit from `db.Model`, and its concepts are similar to the model classes in [SQLAlchemy](https://www.sqlalchemy.org/), [Django ORM](https://github.com/django/django), [Peewee](https://github.com/coleifer/peewee), etc.
-
-A few simple examples of model definitions are given below：
+Defining a model using trod is simple, just inherit from `db.Model`, A few simple examples of model definitions are given below：
 
 ```py
 class Person(db.Model):
