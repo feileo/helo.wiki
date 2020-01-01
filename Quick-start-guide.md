@@ -371,7 +371,7 @@ ret = await Post.delete().where(
 
 ## Replace
 
-Finally, [trod](https://github.com/at7h/trod) supports the MySQL `REPLACE` statement, which provides two methods, `replace` and `mreplace`, whose usage is similar to `insert` and `minsert`. Before using them, you need to understand how MySQL `REPLACE` statement works.
+[Trod](https://github.com/at7h/trod) supports the MySQL `REPLACE` statement, which provides two methods, `replace` and `mreplace`, whose usage is similar to `insert` and `minsert`. Before using them, you need to understand how MySQL `REPLACE` statement works.
 
 # Replenish
 
