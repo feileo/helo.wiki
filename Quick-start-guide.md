@@ -446,6 +446,6 @@ SELECT `t1`.`name`, COUNT(1) AS `posts` FROM `user` AS `t1` LEFT JOIN `post` AS 
 
 This is the end of this quick start guide, if you are interested, you can follow the follow-up documentation.
 
-**Everyone is welcome to use it. If you have any questions, please feel free to communicate with me. You can give any issues or suggestions in any form.**
+**Everyone is welcome to use it. If you have any questions, please feel free to communicate with me. You can give any issues or suggestions in any way.**
 
 Thanks 🤝
