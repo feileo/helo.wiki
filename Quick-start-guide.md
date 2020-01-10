@@ -72,7 +72,7 @@ class Meta:
     comment = 'table comment'
 ```
 
-Among them, `table_name` defaults to the [snake_case](https://en.wikipedia.org/wiki/Snake_case) style name of the model class name, and `charset` defaults to utf8.
+Among them, `table_name` defaults to the [snake_case](https://en.wikipedia.org/wiki/Snake_case) style name of the model class name, and `charset` defaults to `utf8`.
 
 # Get Connected
 
