@@ -1,5 +1,5 @@
-# 🌟 Trod
+# 🌟 Helo
 
-- **[Installation](/at7h/trod/wiki#installation)**
-- **[Quickstart](/at7h/trod/wiki#quickstart)**
-- **[Documentation](/at7h/trod/wiki#documentation)**
+- **[Installation](/at7h/helo/wiki#installation)**
+- **[Quickstart](/at7h/helo/wiki#quickstart)**
+- **[Documentation](/at7h/helo/wiki#documentation)**
