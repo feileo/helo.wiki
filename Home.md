@@ -1,13 +1,13 @@
-Welcome to the trod wiki 👏👏👏!
+Welcome to the helo wiki 👏👏👏!
 
 ## Installation
 
 #### Stable release:
 
-To install trod, run this command in your terminal:
+To install helo, run this command in your terminal:
 
 ```console
-$ pip install trod
+$ pip install helo
 ```
 
 #### From sources:
@@ -15,20 +15,20 @@ $ pip install trod
 You can clone the public repository:
 
 ```console
-$ git clone https://github.com/at7h/trod.git
+$ git clone https://github.com/at7h/helo.git
 ```
 
 Once you have a copy of the source, you can install it with:
 
 ```console
-$ cd trod
+$ cd helo
 $ python setup.py install
 ```
 
 ## Quickstart
 
-- [English](/at7h/trod/wiki/Quick-start-guide)
-- [简体中文](/at7h/trod/wiki/快速上手指南)
+- [English](/at7h/helo/wiki/Quick-start-guide)
+- [简体中文](/at7h/helo/wiki/快速上手指南)
 
 ## Documentation
 
