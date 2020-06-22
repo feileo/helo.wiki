@@ -17,7 +17,7 @@ import helo
 db = helo.G()
 ```
 
-`db` is a global singleton object. We will use it multiple times in the following inhelouction.
+`db` is a global singleton object, we will use it multiple times in the following inhelouction.
 
 # Model Definition
 
