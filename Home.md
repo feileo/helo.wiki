@@ -4,7 +4,7 @@ Welcome to the helo wiki 👏👏👏!
 
 #### Stable release:
 
-To install helo, run this command in your terminal:
+To install ``helo``, run this command in your terminal:
 
 ```console
 $ pip install helo
