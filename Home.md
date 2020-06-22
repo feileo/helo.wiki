@@ -27,8 +27,8 @@ $ python setup.py install
 
 ## Quickstart
 
-- [English](/at7h/helo/wiki/Quick-start-guide)
-- [简体中文](/at7h/helo/wiki/快速上手指南)
+- [English](/at7h/helo/wiki/Helo-Quick-start-guide)
+- [简体中文](/at7h/helo/wiki/Helo-快速上手指南)
 
 ## Documentation
 
