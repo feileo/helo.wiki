@@ -173,7 +173,7 @@ count = await User.madd(users)
 print(count)  # 2
 ```
 
-The methods `insert` and `minsert` are the most correct data insertion methods. They can be used for multiple data forms. They will return an `Insert` object. To do this, don't forget to write `do ()` 😉 :
+The methods `insert` and `minsert` are the most correct data insertion methods. They can be used for multiple data forms. They will return an `Insert` object. To do this, don't forget to write `do()` 😉 :
 
 ```py
 ret = await User.insert(name='poper', password='5555').do()
@@ -251,7 +251,7 @@ users = await User.select().order_by(
 print(users) # [<User object> at 5, <User object> at 4, <User object> at 3]
 ```
 
-> The method `all ()` and the following `get ()`, `first ()`, `rows ()`, `paginate ()` etc. are similar to the `do ()` above, it is used to execute this query. Don't forget it.
+> The method `all()` and the following `get()`, `first()`, `rows()`, `paginate()` etc. are similar to the `do()` above, it is used to execute this query. Don't forget it.
 
 For example, I need to know if there are any users using gmail mailbox:
 
