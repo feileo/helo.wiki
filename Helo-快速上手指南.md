@@ -8,7 +8,7 @@
 
 > 请注意：使用异步 ORM 并不完全意味着可以使你的应用变快，而且有可能会使你的应用变得复杂。继续之前，你可以先阅读下 SQLAlchemy 的作者 Mike Bayer 的 [这篇博客文章](https://techspot.zzzeek.org/2015/02/15/asynchronous-python-and-databases/)。
 
-使用 [helo](https://github.com/at7h/helo) 第一步通常应该引入 `helo` 并使用 `helo.G` 实例化一个全局变量，假设称其为 `db`:
+使用 [helo](https://github.com/at7h/helo) 第一步通常应该引入 `helo` 并使用 `helo.G` 实例化一个全局变量，假设其称为 `db`:
 
 ```py
 import helo
