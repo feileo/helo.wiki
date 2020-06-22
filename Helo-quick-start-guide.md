@@ -105,6 +105,13 @@ If you need to explicitly disconnect from the database and close the connection 
 >>> await db.unbind()
 ```
 
+In a small script, you can use `Binder` to automatically process the context:
+
+```py
+>>> async with db.Binder():
+...     pass
+```
+
 # Create Table
 
 After getting a connection to the database, we can create our tables in the database:
