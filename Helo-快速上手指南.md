@@ -105,6 +105,13 @@ class Meta:
 >>> await db.unbind()
 ```
 
+在小型的脚本中你可以使用 `helo.Binder` 来自动处理上下文：
+
+```py
+>>> async with db.Binder():
+...     pass
+```
+
 # 建表
 
 与数据库建立了连接之后，我们就可以在数据库创建我们的表了：
