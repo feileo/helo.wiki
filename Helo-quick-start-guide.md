@@ -391,7 +391,7 @@ async for user in users:
 ## Row Type
 
 When using `select` to retrieve data, helo wraps the row data into the corresponding model object by default.
-However, when you are using `helo.F` functions and `join`, helo may give up wrapping to model objects and use the original `helo.adict` dictionary. You can also use the `wrap` argument to explicitly specify the row type of the `adict`.
+However, when you are using `helo.F` functions and `join`, helo may give up wrapping to model objects and use the original `helo.adict` objects. You can also use the `wrap` argument to explicitly specify the row type of the `adict`.
 **In large projects, this can significantly increase the speed and reduce the memory usage.**
 
 ```py
