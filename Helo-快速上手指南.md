@@ -389,7 +389,7 @@ async for user in users:
 
 ## Row Type
 
-当你使用 `select` 获取数据时，[helo](https://github.com/at7h/helo) 默认会将行数据包装成为对应的 model 对象，但是，当你使用了 `helo.F` 函数和 `join` 时可能会放弃加载到 model 对象而使用原始的 `helo.adict` 字典。当然，你也可以通过 `wrap` 参数来显式指定使用字典类型的 row type。**在大型项目中，这可能会显著提高速度并减少内存的使用。**
+当你使用 `select` 获取数据时，[helo](https://github.com/at7h/helo) 默认会将行数据包装成为对应的 `Model` 对象，但是，当你使用了 `helo.F` 函数和 `join` 时可能会放弃加载到 `Model` 对象而使用原始的 `helo.adict` 字典。当然，你也可以通过 `wrap` 参数来显式指定使用字典类型的 row type。**在大型项目中，这可能会显著提高速度并减少内存的使用。**
 
 ```py
 users = await User.select(User.id, User.name).limit(2).all(wrap=False)
