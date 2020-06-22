@@ -105,7 +105,7 @@ class Meta:
 >>> await db.unbind()
 ```
 
-在小型的脚本中你可以使用 `helo.Binder` 来自动处理上下文：
+在小型的脚本中你可以使用 `Binder` 来自动处理上下文：
 
 ```py
 >>> async with db.Binder():
