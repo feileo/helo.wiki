@@ -1,6 +1,6 @@
-🌟 **Trod** is a low-level simple and small asynchronous ORM using Python [asyncio](https://docs.python.org/3.7/library/asyncio.html). It is very intuitive and easy to use.
+**Helo** is a simple and small low-level asynchronous ORM using Python [asyncio]([asyncio](https://docs.python.org/3.7/library/asyncio.html)).
 
-[Trod](https://github.com/at7h/trod) can help you easily build expressive common SQL statements in your asynchronous applications.
+[Helo](https://github.com/at7h/helo) can help you easily build expressive common SQL statements in your asynchronous applications.
 You only need to use friendly object-oriented APIs to manipulate data without caring about the details of SQL statement writing and data processing. Suitable for scenarios where the business logic structure is relatively simple and has a certain amount of concurrency.
 
 * Requires: Python 3.7+
@@ -9,83 +9,79 @@ You only need to use friendly object-oriented APIs to manipulate data without ca
 
 > Note: Using an asynchronous ORM does not completely mean that your application can be made faster, and it may complicate your application. Before moving on, you should read [this blog post](https://techspot.zzzeek.org/2015/02/15/asynchronous-python-and-databases/) from Mike Bayer, the author of SQLAlchemy.
 
-[Trod](https://github.com/at7h/trod) is mainly composed of the following modules:
-
-* `model` module implements the API of the `Model` type and its related operations
-* `db` module mainly creates and maintains a global database connection pool and provides related APIs for executing SQL statements and retrieving data
-* `types` module provides support for all available types (field, index, fun, etc.) and logical operation expressions for model declarations
-
-Using [trod](https://github.com/at7h/trod), first, you should import the `Trod` class and instantiate a global variable, assuming (usually) that it is called `db`:
+Using [helo](https://github.com/at7h/helo), first, you should to import `helo` and instantiate a global variable with `helo.G`, assuming that it is called `db`:
 
 ```py
-from trod import Trod
+import helo
 
-db = Trod()
+db = helo.G()
 ```
 
-`db` is a global singleton object. We will use it multiple times in the following introduction.
+`db` is a global singleton object. We will use it multiple times in the following inhelouction.
 
 # Model Definition
 
-Defining a model using trod is simple, just inherit from `db.Model`, A few simple examples of model definitions are given below：
+Defining a model using helo is simple, just inherit from `db.Model`, A few simple examples of model definitions are given below：
 
 ```py
 class Person(db.Model):
-    id = types.BigAuto()
-    name = types.VarChar(length=45, null=False)
+    id = helo.BigAuto()
+    name = helo.VarChar(length=45, null=False)
 
 class User(Person):
-    email = types.Email(default='')
-    password = types.VarChar(length=100, null=False)
-    create_at = types.Timestamp(default=types.ON_CREATE)
+    email = helo.Email(default='')
+    password = helo.VarChar(length=100, null=False)
+    create_at = helo.Timestamp(default=helo.ON_CREATE)
 
     class Meta:
-        indexes = [types.K('idx_ep', ['email', 'password'])]
+        indexes = [helo.K('idx_ep', ['email', 'password'])]
 
 class Employee(Person):
-    department = types.Smallint()
-    salary = types.Float(default=0)
+    department = helo.Smallint()
+    salary = helo.Float(default=0)
 
 class Post(db.Model):
-    id = types.Auto(comment='auto increment pk')
-    title = types.VarChar(length=100)
-    content = types.Text(encoding=types.ENCODING.utf8mb4)
-    author = types.Int(default=0)
-    create_at = types.Timestamp(default=types.ON_CREATE)
-    update_at = types.Timestamp(default=types.ON_UPDATE)
+    id = helo.Auto(comment='auto increment pk')
+    title = helo.VarChar(length=100)
+    content = helo.Text(encoding=helo.ENCODING.utf8mb4)
+    author = helo.Int(default=0)
+    create_at = helo.Timestamp(default=helo.ON_CREATE)
+    update_at = helo.Timestamp(default=helo.ON_UPDATE)
 
     class Meta:
         indexes = [
-            types.K('idx_title', 'title'),
-            types.K('idx_author', 'author'),
+            helo.K('idx_title', 'title'),
+            helo.K('idx_author', 'author'),
         ]
 ```
 
-The inner class `Meta` can be used to specify the meta attributes(`db_name`, `table_name`, `indexes`, `charset`, `comment`, etc) of `Table`.
+The inner class `Meta` can be used to specify the meta attributes(`db_name`, `table_name`, `engine`, `indexes`, `charset`, `comment`, etc) of `Table`.
 
 ```py
 class Meta:
     db = 'db_name'
     name = 'table_name'
+    engine = helo.ENGINE.innodb
+    charset = helo.ENCODING.utf8mb4
     indexes = []
-    charset = types.ENCODING.utf8mb4
     comment = 'table comment'
 ```
 
-Among them, `table_name` defaults to the [snake_case](https://en.wikipedia.org/wiki/Snake_case) style name of the model class name, and `charset` defaults to `utf8`.
+Among them, `table_name` defaults to the [snake_case](https://en.wikipedia.org/wiki/Snake_case) style name of the model class name,
+and `engine` defaults to `InnoDB`, `charset` defaults to `utf8`.
 
 # Get Connected
 
-The model declaration only defines the mapping relationship between the model and the real table structure, not the tables are created in the database. To do this, we need to get connected to the database using [trod](https://github.com/at7h/trod) first. Let's create a MySQL database instance:
+The model declaration only defines the mapping relationship between the model and the real table structure, not the tables are created in the database. To do this, we need to get connected to the database using [helo](https://github.com/at7h/helo) first. Let's create a MySQL database instance:
 
 ```py
->>> await db.bind('mysql://user:pwd@localhost:3306/trod')
+>>> await db.bind('mysql://user:pwd@localhost:3306/helo')
 ```
 
 Or：
 
 ```py
->>> await db.bind(user='user', password='pwd', db='trod')
+>>> await db.bind(user='user', password='pwd', db='helo')
 ```
 
 `bind` actually creates a database connection pool for us:
@@ -95,13 +91,13 @@ Or：
 {'minsize': 1, 'maxsize': 15, 'size': 1, 'freesize': 1}
 ```
 
-`bind' provides us with many keyword arguments, see the [trod.db.Pool](https://github.com/at7h/trod/blob/master/trod/db/_impl.py#L247) class for details. E.g:
+`bind' provides us with many keyword arguments, see the [helo.db.Pool](https://github.com/at7h/helo/blob/master/helo/db.py#L181) class for details. E.g:
 
 ```py
 >>> await db.bind('mysql://user:pwd@127.0.0.1:3306/db', echo=True, maxsize=10)
 ```
 
-The connection pool object that has been created will be a global singleton object, that is, if you have called `bind` for your application to bind the database, before that if you did not use the `unbind` for unbinding , You will no longer be able to use `bind` to bind another database again, otherwise you will get a `trod.err.DuplicateBinding` error.
+The connection pool object that has been created will be a global singleton object, that is, if you have called `bind` for your application to bind the database, before that if you did not use the `unbind` for unbinding , You will no longer be able to use `bind` to bind another database again, otherwise you will get a `helo.err.DuplicateBinding` error.
 
 If you need to explicitly disconnect from the database and close the connection pool, you can use the `unbind`:
 
@@ -126,13 +122,13 @@ In a project, we usually put all the model definitions in a single module. Assum
 
 # Data Operations
 
-[Trod](https://github.com/at7h/trod) provides the basic ability to operations data in the database, supports rich combination of logical operation expressions. You can easily complete expressive queries to achieve the ability to build SQL statements through object-oriented APIs.
+[Helo](https://github.com/at7h/helo) provides the basic ability to operations data in the database, supports rich combination of logical operation expressions. You can easily complete expressive queries to achieve the ability to build SQL statements through object-oriented APIs.
 
 The following example is the basic CRUD(Create, Retrieve, Update and Delete) operations.
 
 ## Create
 
-With [trod](https://github.com/at7h/trod) you have a variety of ways to insert data. Let's start by creating a User object:
+With [helo](https://github.com/at7h/helo) you have a variety of ways to insert data. Let's start by creating a User object:
 
 ```py
 user = User(name='at7h', password='1111')
@@ -215,7 +211,7 @@ print(ret)  # (3, 3)
 
 ## Retrieve
 
-[Trod](https://github.com/at7h/trod) also has multiple options for retrieving data. For example, to get a single data, you can use the `get` method:
+[Helo](https://github.com/at7h/helo) also has multiple options for retrieving data. For example, to get a single data, you can use the `get` method:
 
 ```py
 # By id
@@ -294,24 +290,22 @@ print(users)  # [<User object> at 1]
 For another example, we want to know how many articles each user wrote:
 
 ```py
-from trod import types, JOINTYPE
-
 user_posts = await User.select(
-    User.name, types.F.COUNT(types.SQL('1')).as_('posts')
+    User.name, helo.F.COUNT(helo.SQL('1')).as_('posts')
 ).join(
-    Post, JOINTYPE.LEFT, on=(User.id == Post.author)
+    Post, helo.JOINTYPE.LEFT, on=(User.id == Post.author)
 ).group_by(
     User.name
 ).rows(100)
 print(user_posts)  # [{'name': 'at7h', 'posts': 1}]
 ```
 
-As shown above, we can use SQL functions with `types.F`.
+As shown above, we can use SQL functions with `helo.F`.
 For example, I need to calculate the total salary of all employees in each month:
 
 ```py
 salary_sum = await Employee.select(
-    types.F.SUM(Employee.salary).as_('salary_sum')
+    helo.F.SUM(Employee.salary).as_('salary_sum')
 ).scalar()
 print(salary_sum)  # 30000.0
 ```
@@ -369,13 +363,13 @@ ret = await Post.delete().where(
 
 ## Replace
 
-[Trod](https://github.com/at7h/trod) supports the MySQL `REPLACE` statement, which provides two methods, `replace` and `mreplace`, whose usage is similar to `insert` and `minsert`. Before using them, you need to understand how MySQL `REPLACE` statement works.
+[Helo](https://github.com/at7h/helo) supports the MySQL `REPLACE` statement, which provides two methods, `replace` and `mreplace`, whose usage is similar to `insert` and `minsert`. Before using them, you need to understand how MySQL `REPLACE` statement works.
 
 # Replenish
 
 ## Model Iteration
 
-Both `Model` and `Select` in [Trod](https://github.com/at7h/trod) support iteration. [Trod](https://github.com/at7h/trod) automatically handles paging to avoid frequent IO operations and excessive data acquisition.
+Both `Model` and `Select` in [Helo](https://github.com/at7h/helo) support iteration. [Helo](https://github.com/at7h/helo) automatically handles paging to avoid frequent IO operations and excessive data acquisition.
 
 ```py
 async for post in Post:
@@ -396,8 +390,8 @@ async for user in users:
 
 ## Row Type
 
-When using `select` to retrieve data, trod wraps the row data into the corresponding model object by default.
-However, when you are using `types.F` functions and `join`, trod may give up wrapping to model objects and use the original `trod.util.tdict` dictionary. You can also use the `wrap` argument to explicitly specify the row type of the `tdict`.
+When using `select` to retrieve data, helo wraps the row data into the corresponding model object by default.
+However, when you are using `helo.F` functions and `join`, helo may give up wrapping to model objects and use the original `helo.adict` dictionary. You can also use the `wrap` argument to explicitly specify the row type of the `adict`.
 **In large projects, this can significantly increase the speed and reduce the memory usage.**
 
 ```py
@@ -414,7 +408,13 @@ print(employee)
 
 ## SQL
 
-Using [trod](https://github.com/at7h/trod), you can easily view the SQL statements executed.
+### Executing
+
+Sometimes you may be forced to execute some original SQL statements, then you can use the `db.raw` function.
+
+### Reviewing
+
+Using [helo](https://github.com/at7h/helo), you can easily view the SQL statements executed.
 
 The first way, when calling `db.bind` to bind the database, you can set the keyword argument `echo` to `True`, so you will see all SQL statements executed in the log.
 
@@ -432,9 +432,9 @@ Let us take the above example:
 Query(UPDATE `employee` SET `salary` = (`salary` + %s) WHERE ((`department` IN %s) OR (`name` = %s)); % ((1000.0,), (1, 2), 'at7h'))
 
 >>> q2 = User.select(
-...     User.name, types.F.COUNT(types.SQL('1')).as_('posts')
+...     User.name, helo.F.COUNT(helo.SQL('1')).as_('posts')
 ... ).join(
-...     Post, JOINTYPE.LEFT, on=(User.id == Post.author)
+...     Post, helo.JOINTYPE.LEFT, on=(User.id == Post.author)
 ... ).group_by(
 ...     User.name
 ... )
