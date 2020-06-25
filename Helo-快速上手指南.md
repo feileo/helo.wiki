@@ -5,9 +5,7 @@
 * 支持的版本: Python 3.7+
 * 目前仅支持 MySQL, 版本 5.7+
 * 与 Web 框架的结合:
-
   - [quart](https://github.com/pgjones/quart), 参见 [quart 项目](#quart-项目)
-
 * 目前不支持表关系操作
 
 > 请注意：使用异步 ORM 并不完全意味着可以使你的应用变快，而且有可能会使你的应用变得复杂。继续之前，你可以先阅读下 SQLAlchemy 的作者 Mike Bayer 的 [这篇博客文章](https://techspot.zzzeek.org/2015/02/15/asynchronous-python-and-databases/)。
@@ -59,7 +57,7 @@ class Post(helo.Model):
 ```
 
 内部类 `Meta` 可用于指定 `db_name`, `table_name`, `engine`, `indexes`, `charset`, `comment` 等
-`Table` 的元属性。
+Table 的元属性。
 
 ```py
 class Meta:
@@ -468,7 +466,7 @@ print(employee)
 有时你可能迫不得已想要执行一些原始的 SQL 语句，那么你可以使用 `db.raw` 函数来实现。
 
 ```py
-await db.raw("SELECT * FROM `user` WHERE `id` < %s", params=[10])
+await db.raw("SELECT * FROM `user` WHERE `id` < %s;", params=[10])
 ```
 
 ### 查看 SQL
