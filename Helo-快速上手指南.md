@@ -24,7 +24,7 @@ db = helo.G()
 
 # 模型声明
 
-使用 [helo](https://github.com/at7h/helo) 声明模型很简单，只需从 `helo.Model` 继承即可，下面给出几个模型声明的简单的例子：
+使用 [helo](https://github.com/at7h/helo) 声明模型很简单，只需从 `helo.Model` 继承即可，下面给出几个简单的模型声明的例子：
 
 ```py
 class Person(helo.Model):
@@ -66,7 +66,7 @@ class Meta:
     db = 'db_name'
     name = 'table_name'
     engine = helo.ENGINE.innodb
-    charset = helo.ENCODING.UTF8MB4
+    charset = helo.ENCODING.utf8mb4
     indexes = []
     comment = 'table comment'
 ```
@@ -88,11 +88,16 @@ class Meta:
 >>> await db.bind(user='user', password='pwd', db='helo')
 ```
 
-如果你设置了环境变量`HELO_DATABASE_URL`(如果你想自定义 KEY 的值，可以在初始化 `db` 时通过 `env_key` 参数来设置)，那么你不用再传递 url:
+如果你设置了环境变量 `HELO_DATABASE_URL` (如果你想自定义 KEY 的值，可以在初始化 `db` 时通过 `env_key` 参数来设置)，那么你不用再传递 url:
 
 ```py
 >>> await db.bind()
 ```
+
+> 如果你想自定义 KEY 的值，可以在初始化 `db` 时通过 `env_key` 参数来设置
+> ```py
+>  db = helo.G(env_key="your env key")
+> ```
 
 `bind` 实际上为我们创建了一个数据库连接池：
 
