@@ -57,7 +57,7 @@ class Post(helo.Model):
         ]
 ```
 
-The inner class `Meta` can be used to specify the meta attributes(`db_name`, `table_name`, `engine`, `indexes`, `charset`, `comment`, etc) of `Table`.
+The inner class `Meta` can be used to specify the meta attributes(`db_name`, `table_name`, `engine`, `indexes`, `charset`, `comment`, etc) of Table.
 
 ```py
 class Meta:
@@ -468,7 +468,7 @@ print(employee)
 Sometimes you may be forced to execute some original SQL statements, then you can use the `db.raw` function.
 
 ```py
-await db.raw("SELECT * FROM `user` WHERE `id` < %s", params=[10])
+await db.raw("SELECT * FROM `user` WHERE `id` < %s;", params=[10])
 ```
 
 ### Reviewing
