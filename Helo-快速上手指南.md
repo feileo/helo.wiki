@@ -4,7 +4,7 @@
 
 * 支持的版本: Python 3.7+
 * 目前仅支持 MySQL, 版本 5.7+
-* 与 Web 框架的结合:
+* 与 web 框架的结合:
   - [quart](https://github.com/pgjones/quart), 参见 [quart 项目](#quart-项目)
 * 目前不支持表关系操作
 
