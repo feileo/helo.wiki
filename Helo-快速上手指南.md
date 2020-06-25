@@ -71,7 +71,7 @@ class Meta:
     comment = 'table comment'
 ```
 
-其中 `table_name` 默认为 model 类名的 [snake_case](https://en.wikipedia.org/wiki/Snake_case) 风格名称，`engine` 默认为 `innodb`，
+其中 `table_name` 默认为 model 类名的 [snake_case](https://en.wikipedia.org/wiki/Snake_case) 风格名称，`engine` 默认为 `InnoDB`，
 `charset` 默认为 `utf8mb4`。
 
 # 建立连接
@@ -88,7 +88,7 @@ class Meta:
 >>> await db.bind(user='user', password='pwd', db='helo')
 ```
 
-如果你设置了环境变量 `HELO_DATABASE_URL` (如果你想自定义 KEY 的值，可以在初始化 `db` 时通过 `env_key` 参数来设置)，那么你不用再传递 url:
+如果你设置了环境变量 `HELO_DATABASE_URL`，那么你不用再传递 url:
 
 ```py
 >>> await db.bind()
@@ -106,7 +106,7 @@ class Meta:
 {'minsize': 1, 'maxsize': 15, 'size': 1, 'freesize': 1}
 ```
 
-`bind` 给我们提供了很多关键字参数来允许我们自定义设置，详见 [helo.db.Pool](https://github.com/at7h/helo/blob/master/helo/db.py#L181) 类。例如：
+`bind` 给我们提供了很多关键字参数来允许我们自定义设置，详见 [helo.db.Pool](https://github.com/at7h/helo/blob/master/helo/db.py#L175) 类。例如：
 
 ```py
 >>> await db.bind('mysql://user:pwd@127.0.0.1:3306/db', maxsize=10, connect_timeout=15)
@@ -335,7 +335,7 @@ print(salary_sum)  # 30000.0
 
 接下来，让我们尝试对数据库中的数据做一些修改操作。
 
-比如你要更改某一位雇员的薪资 😋：
+比如你要更改某一位雇员的薪资 😋 ：
 
 ```py
 ret = await Employee.update(salary=20000).where(
@@ -413,7 +413,7 @@ async def users():
 app.run()
 ```
 
-此时你不需要再显示的执行 `db.bind`，binding 操作将会在你应用的第一个请求之前完成。
+此时你不需要再显示的执行 `db.bind`，binding 操作将会在你应用的第一个请求之前自动完成。
 
 启动此服务:
 
@@ -421,7 +421,6 @@ app.run()
 $ curl http://127.0.0.1:5000/api/users
 [{"email":"g@test.com","id":1,"name":"at7h","password":"xxxx"}]
 ```
-
 
 # 补充
 
