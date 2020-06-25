@@ -381,7 +381,44 @@ ret = await Post.delete().where(
 
 另外，[helo](https://github.com/at7h/helo) 支持 MySQL `REPLACE` 语句，提供了 `replace` 和 `mreplace` 两个方法，其用法与 `insert` 和 `minsert` 类似。当然，在使用它们之前你需要了解 MySQL `REPLACE` 语句的工作原理。
 
-# 补充几点
+
+# Quart 项目
+
+如果你正在使用 [quart](https://github.com/pgjones/quart), 一个最小的应用示例是:
+
+```py
+import quart
+import helo
+
+app = quart.Quart(__name__)
+app.config["HELO_DATABASE_URL"] = "mysql://user:password@127.0.0.1:3306/db"
+
+db = helo.G(app)
+
+
+@app.route('/api/users')
+async def users():
+    await User.insert(
+        name='at7h', email='g@test.com', password='xxxx'
+    ).do()
+    user_list = await User.select().all(False)
+    return quart.jsonify(user_list)
+
+
+app.run()
+```
+
+此时你不需要再显示的执行 `db.bind`，binding 操作将会在你应用的第一个请求之前完成。
+
+启动此服务:
+
+```bash
+$ curl http://127.0.0.1:5000/api/users
+[{"email":"g@test.com","id":1,"name":"at7h","password":"xxxx"}]
+```
+
+
+# 补充
 
 ## Model Iteration
 
@@ -419,42 +456,6 @@ employee = await Employee.select().order_by(
 print(employee)
 # {'id': 1, 'name': 'at7h', 'department': 1, 'salary': 15000.0}
 ```
-
-## Quart 项目
-
-如果你正在使用 quart_, 一个最小的应用示例是:
-
-```py
-import quart
-import helo
-
-app = quart.Quart(__name__)
-app.config["HELO_DATABASE_URL"] = "mysql://user:password@127.0.0.1:3306/db"
-
-db = helo.G(app)
-
-
-@app.route('/api/users')
-async def users():
-    await User.insert(
-        name='at7h', email='g@test.com', password='xxxx'
-    ).do()
-    user_list = await User.select().all(False)
-    return quart.jsonify(user_list)
-
-
-app.run()
-```
-
-此时你不需要再显示的执行 `db.bind`，binding 操作将会在你应用的第一个请求之前完成。
-
-启动此服务:
-
-.. code-block:: bash
-
-    $ curl http://127.0.0.1:5000/api/users
-    [{"email":"g@test.com","id":1,"name":"at7h","password":"xxxx"}]
-
 
 ## SQL
 
@@ -501,3 +502,4 @@ SELECT `t1`.`name`, COUNT(1) AS `posts` FROM `user` AS `t1` LEFT JOIN `post` AS 
 **十分欢迎大家的使用，问题可随时与我交流，欢迎以任何形式提出任何问题或建议。**
 
 感谢 🤝
+
