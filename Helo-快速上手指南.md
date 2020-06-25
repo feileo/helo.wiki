@@ -5,9 +5,7 @@
 * 支持的版本: Python 3.7+
 * 目前仅支持 MySQL, 版本 5.7+
 * 与 Web 框架的结合:
-
   - [quart](https://github.com/pgjones/quart), 参见 [quart 项目](#quart-项目)
-
 * 目前不支持表关系操作
 
 > 请注意：使用异步 ORM 并不完全意味着可以使你的应用变快，而且有可能会使你的应用变得复杂。继续之前，你可以先阅读下 SQLAlchemy 的作者 Mike Bayer 的 [这篇博客文章](https://techspot.zzzeek.org/2015/02/15/asynchronous-python-and-databases/)。
@@ -470,7 +468,7 @@ print(employee)
 第一种方式，在初始化 `db` 时，设置 `debug` 为 `True` 即可，这样你将在日志输出中看到执行过的所有 SQL 语句。
 
 ```py
-    db = helo.G(debug=True)
+db = helo.G(debug=True)
 ```
 
 第二种方式主要是方便学习和调试，你可以使用 `repr` 函数(或在 REPR 环境中)和 `str` 函数来查看 `Insert`, `Update`, `Select` 等对象，我们拿上面的示例来举个例子：
