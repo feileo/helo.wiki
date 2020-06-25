@@ -1,11 +1,13 @@
 **Helo** is a simple and small low-level asynchronous ORM using Python [asyncio]([asyncio](https://docs.python.org/3.7/library/asyncio.html)).
 
 [Helo](https://github.com/at7h/helo) can help you easily build expressive common SQL statements in your asynchronous applications.
-You only need to use friendly object-oriented APIs to manipulate data without caring about the details of SQL statement writing and data processing. Suitable for scenarios where the business logic structure is relatively simple and has a certain amount of concurrency.
+You only need to use friendly object-oriented APIs to manipulate data without caring about the details of SQL statement writing and data processing.
 
 * Requires: Python 3.7+
-* Now only supports MySQL
-* Not supports table relationship
+* Only supports MySQL now, and the version is 5.7+
+* Integration with web framework:
+  - [quart](https://github.com/pgjones/quart), see [with quart](#with-quart)
+* Not supports table relationship now
 
 > Note: Using an asynchronous ORM does not completely mean that your application can be made faster, and it may complicate your application. Before moving on, you should read [this blog post](https://techspot.zzzeek.org/2015/02/15/asynchronous-python-and-databases/) from Mike Bayer, the author of SQLAlchemy.
 
@@ -21,10 +23,10 @@ db = helo.G()
 
 # Model Definition
 
-Defining a model using helo is simple, just inherit from `db.Model`, A few simple examples of model definitions are given below：
+Defining a model using helo is simple, just inherit from `helo.Model`, A few simple examples of model definitions are given below：
 
 ```py
-class Person(db.Model):
+class Person(helo.Model):
     id = helo.BigAuto()
     name = helo.VarChar(length=45, null=False)
 
@@ -40,10 +42,10 @@ class Employee(Person):
     department = helo.Smallint()
     salary = helo.Float(default=0)
 
-class Post(db.Model):
+class Post(helo.Model):
     id = helo.Auto(comment='auto increment pk')
     title = helo.VarChar(length=100)
-    content = helo.Text(encoding=helo.ENCODING.utf8mb4)
+    content = helo.Text(encoding=helo.ENCODING.UTF8MB4)
     author = helo.Int(default=0)
     create_at = helo.Timestamp(default=helo.ON_CREATE)
     update_at = helo.Timestamp(default=helo.ON_UPDATE)
@@ -68,7 +70,7 @@ class Meta:
 ```
 
 Among them, `table_name` defaults to the [snake_case](https://en.wikipedia.org/wiki/Snake_case) style name of the model class name,
-and `engine` defaults to `InnoDB`, `charset` defaults to `utf8`.
+and `engine` defaults to `InnoDB`, `charset` defaults to `utf8mb4`.
 
 # Get Connected
 
@@ -86,15 +88,26 @@ Or：
 
 `bind` actually creates a database connection pool for us:
 
+If you set the environment variable `HELO_DATABASE_URL`, you can:
+
+```py
+>>> await db.bind()
+```
+
+> If you want to customize the key, you can: 
+> ```py
+>  db = helo.G(env_key="your env key")
+> ```
+
 ```py
 >>> db.state
 {'minsize': 1, 'maxsize': 15, 'size': 1, 'freesize': 1}
 ```
 
-`bind' provides us with many keyword arguments, see the [helo.db.Pool](https://github.com/at7h/helo/blob/master/helo/db.py#L181) class for details. E.g:
+`bind` provides us with many keyword arguments, see the [helo.db.Pool](https://github.com/at7h/helo/blob/master/helo/db.py#L175) class for details. E.g:
 
 ```py
->>> await db.bind('mysql://user:pwd@127.0.0.1:3306/db', echo=True, maxsize=10)
+>>> await db.bind('mysql://user:pwd@127.0.0.1:3306/db', maxsize=10, connect_timeout=15)
 ```
 
 The connection pool object that has been created will be a global singleton object, that is, if you have called `bind` for your application to bind the database, before that if you did not use the `unbind` for unbinding , You will no longer be able to use `bind` to bind another database again, otherwise you will get a `helo.err.DuplicateBinding` error.
@@ -105,16 +118,16 @@ If you need to explicitly disconnect from the database and close the connection 
 >>> await db.unbind()
 ```
 
-In a small script, you can use `Binder` to automatically process the context:
+In a small script, you can use `db.binder` to automatically process the context:
 
 ```py
->>> async with db.Binder():
+>>> async with db.binder():
 ...     pass
 ```
 
 # Create Table
 
-After getting a connection to the database, we can create our tables in the database:
+After getting a connection to the database, we can creating tables in the database:
 
 ```py
 >>> await db.create_tables([User, Employee, Post])
@@ -321,7 +334,7 @@ print(salary_sum)  # 30000.0
 
 Next, let's try to make some modifications to the data in the database.
 
-For example, you want to change the salary of an employee 😋:
+For example, you want to change the salary of an employee 😋 :
 
 ```py
 ret = await Employee.update(salary=20000).where(
@@ -330,7 +343,7 @@ ret = await Employee.update(salary=20000).where(
 print(ret.affected)  # 1
 ```
 
-Or, the overall salary increase 👏:
+The overall salary increase 👏 :
 
 ```py
 ret = await Employee.update(
@@ -371,6 +384,41 @@ ret = await Post.delete().where(
 ## Replace
 
 [Helo](https://github.com/at7h/helo) supports the MySQL `REPLACE` statement, which provides two methods, `replace` and `mreplace`, whose usage is similar to `insert` and `minsert`. Before using them, you need to understand how MySQL `REPLACE` statement works.
+
+# With Quart
+
+If you're using [quart](https://github.com/pgjones/quart) , a minimum application example is:
+
+```py
+import quart
+import helo
+
+app = quart.Quart(__name__)
+app.config["HELO_DATABASE_URL"] = "mysql://user:password@127.0.0.1:3306/db"
+
+db = helo.G(app)
+
+
+@app.route('/api/users')
+async def users():
+    await User.insert(
+        name='at7h', email='g@test.com', password='xxxx'
+    ).do()
+    user_list = await User.select().all(False)
+    return quart.jsonify(user_list)
+
+
+app.run()
+```
+
+You no longer need to display calls `db.bind`, the binding operation will be completed before the first request of your application.
+
+Run it:
+
+```bash
+$ curl http://127.0.0.1:5000/api/users
+[{"email":"g@test.com","id":1,"name":"at7h","password":"xxxx"}]
+```
 
 # Replenish
 
@@ -419,11 +467,19 @@ print(employee)
 
 Sometimes you may be forced to execute some original SQL statements, then you can use the `db.raw` function.
 
+```py
+await db.raw("SELECT * FROM `user` WHERE `id` < %s", params=[10])
+```
+
 ### Reviewing
 
 Using [helo](https://github.com/at7h/helo), you can easily view the SQL statements executed.
 
-The first way, when calling `db.bind` to bind the database, you can set the keyword argument `echo` to `True`, so you will see all SQL statements executed in the log.
+The first way, when initializing `db`, set `debug=True`, so that you can see all executed SQL statements in the log output.
+
+```py
+db = helo.G(debug=True)
+```
 
 The second way, it is mainly convenient for learning and debugging.
 You can use the `repr` function (or in the REPR environment) and the `str` function to view objects such as `Insert`, `Update`, `Select` etc.
@@ -456,3 +512,4 @@ This is the end of this quick start guide, if you are interested, you can follow
 **Everyone is welcome to use it. If you have any questions, please feel free to communicate with me. You can give any issues or suggestions in any way.**
 
 Thanks 🤝
+
