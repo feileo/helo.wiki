@@ -1,10 +1,14 @@
 **Helo** 是一个简单的小型低级别异步([asyncio](https://docs.python.org/3.7/library/asyncio.html)) Python ORM。它非常直白，非常容易上手使用。
 
-[Helo](https://github.com/at7h/helo) 可以在你的异步应用中帮助你轻松的构建出富有表达力的常用 SQL 语句，你只需以友好的对象化 API 来操作数据，而不用关心 SQL 语句编写、数据处理等细节。适合于业务逻辑结构较简单有一定并发量的场景。
+[Helo](https://github.com/at7h/helo) 可以在你的异步应用中帮助你轻松的构建出富有表达力的常用 SQL 语句，你只需以友好的对象化 API 来操作数据，而不用关心 SQL 语句编写、数据处理等细节。
 
 * 支持的版本: Python 3.7+
-* 目前仅支持 MySQL
-* 不支持表关系操作
+* 目前仅支持 MySQL, 版本 5.7+
+* 与 Web 框架的结合:
+
+  - [quart](https://github.com/pgjones/quart), 参见 [quart 项目](#quart-项目)
+
+* 目前不支持表关系操作
 
 > 请注意：使用异步 ORM 并不完全意味着可以使你的应用变快，而且有可能会使你的应用变得复杂。继续之前，你可以先阅读下 SQLAlchemy 的作者 Mike Bayer 的 [这篇博客文章](https://techspot.zzzeek.org/2015/02/15/asynchronous-python-and-databases/)。
 
@@ -20,10 +24,10 @@ db = helo.G()
 
 # 模型声明
 
-使用 [helo](https://github.com/at7h/helo) 声明模型很简单，只需从 `db.Model` 继承即可，下面给出几个模型声明的简单的例子：
+使用 [helo](https://github.com/at7h/helo) 声明模型很简单，只需从 `helo.Model` 继承即可，下面给出几个模型声明的简单的例子：
 
 ```py
-class Person(db.Model):
+class Person(helo.Model):
     id = helo.BigAuto()
     name = helo.VarChar(length=45, null=False)
 
@@ -39,10 +43,10 @@ class Employee(Person):
     department = helo.Smallint()
     salary = helo.Float(default=0)
 
-class Post(db.Model):
+class Post(helo.Model):
     id = helo.Auto(comment='auto increment pk')
     title = helo.VarChar(length=100)
-    content = helo.Text(encoding=helo.ENCODING.utf8mb4)
+    content = helo.Text(encoding=helo.ENCODING.UTF8MB4)
     author = helo.Int(default=0)
     create_at = helo.Timestamp(default=helo.ON_CREATE)
     update_at = helo.Timestamp(default=helo.ON_UPDATE)
@@ -62,13 +66,13 @@ class Meta:
     db = 'db_name'
     name = 'table_name'
     engine = helo.ENGINE.innodb
-    charset = helo.ENCODING.utf8mb4
+    charset = helo.ENCODING.UTF8MB4
     indexes = []
     comment = 'table comment'
 ```
 
 其中 `table_name` 默认为 model 类名的 [snake_case](https://en.wikipedia.org/wiki/Snake_case) 风格名称，`engine` 默认为 `innodb`，
-`charset` 默认为 `utf8`。
+`charset` 默认为 `utf8mb4`。
 
 # 建立连接
 
@@ -84,6 +88,12 @@ class Meta:
 >>> await db.bind(user='user', password='pwd', db='helo')
 ```
 
+如果你设置了环境变量`HELO_DATABASE_URL`(如果你想自定义 KEY 的值，可以在初始化 `db` 时通过 `env_key` 参数来设置)，那么你不用再传递 url:
+
+```py
+>>> await db.bind()
+```
+
 `bind` 实际上为我们创建了一个数据库连接池：
 
 ```py
@@ -94,7 +104,7 @@ class Meta:
 `bind` 给我们提供了很多关键字参数来允许我们自定义设置，详见 [helo.db.Pool](https://github.com/at7h/helo/blob/master/helo/db.py#L181) 类。例如：
 
 ```py
->>> await db.bind('mysql://user:pwd@127.0.0.1:3306/db', echo=True, maxsize=10)
+>>> await db.bind('mysql://user:pwd@127.0.0.1:3306/db', maxsize=10, connect_timeout=15)
 ```
 
 已经创建的连接池对象将是一个全局的单例对象，也就是说如果你已经为你的应用程序调用 `bind` 绑定了数据库，在此之前如果你没有使用 `unbind` 进行解绑，你将不能再继续使用 `bind` 再次绑定另一个数据库，否则你将会得到一个 `helo.err.DuplicateBinding` 错误。
@@ -105,10 +115,10 @@ class Meta:
 >>> await db.unbind()
 ```
 
-在小型的脚本中你可以使用 `Binder` 来自动处理上下文：
+在小型的脚本中你可以使用 `db.binder` 来自动处理上下文：
 
 ```py
->>> async with db.Binder():
+>>> async with db.binder():
 ...     pass
 ```
 
@@ -410,6 +420,42 @@ print(employee)
 # {'id': 1, 'name': 'at7h', 'department': 1, 'salary': 15000.0}
 ```
 
+## Quart 项目
+
+如果你正在使用 quart_, 一个最小的应用示例是:
+
+```py
+import quart
+import helo
+
+app = quart.Quart(__name__)
+app.config["HELO_DATABASE_URL"] = "mysql://user:password@127.0.0.1:3306/db"
+
+db = helo.G(app)
+
+
+@app.route('/api/users')
+async def users():
+    await User.insert(
+        name='at7h', email='g@test.com', password='xxxx'
+    ).do()
+    user_list = await User.select().all(False)
+    return quart.jsonify(user_list)
+
+
+app.run()
+```
+
+此时你不需要再显示的执行 `db.bind`，binding 操作将会在你应用的第一个请求之前完成。
+
+启动此服务:
+
+.. code-block:: bash
+
+    $ curl http://127.0.0.1:5000/api/users
+    [{"email":"g@test.com","id":1,"name":"at7h","password":"xxxx"}]
+
+
 ## SQL
 
 ### 执行 SQL
@@ -418,9 +464,13 @@ print(employee)
 
 ### 查看 SQL
 
-在 [helo](https://github.com/at7h/helo) 中，你可以很方便的查看执行的 SQL 语句。
+为方便调试，有时候需要查看执行的 SQL，在 [helo](https://github.com/at7h/helo) 中，你可以:
 
-第一种方式是，在你通过 `db.bind` 绑定数据库时，你可以通过将参数 `echo` 设置为 `True`，这样你将在日志中看到执行过的所有 SQL 语句。
+第一种方式，在初始化 `db` 时，设置 `debug` 为 `True` 即可，这样你将在日志输出中看到执行过的所有 SQL 语句。
+
+```py
+    db = helo.G(debug=True)
+```
 
 第二种方式主要是方便学习和调试，你可以使用 `repr` 函数(或在 REPR 环境中)和 `str` 函数来查看 `Insert`, `Update`, `Select` 等对象，我们拿上面的示例来举个例子：
 
