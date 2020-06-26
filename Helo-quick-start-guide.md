@@ -6,10 +6,17 @@ You only need to use friendly object-oriented APIs to manipulate data without ca
 * Requires: Python 3.7+
 * Only supports MySQL now, and the version is 5.7+
 * Integration with web framework:
-  - [quart](https://github.com/pgjones/quart), see [with quart](#with-quart)
+  - [quart](https://github.com/pgjones/quart)
 * Not supports table relationship now
 
 > Note: Using an asynchronous ORM does not completely mean that your application can be made faster, and it may complicate your application. Before moving on, you should read [this blog post](https://techspot.zzzeek.org/2015/02/15/asynchronous-python-and-databases/) from Mike Bayer, the author of SQLAlchemy.
+
+This guide will cover the following:
+- [Model Definition](#model-definition)
+- [Get Connected](#model-definition)
+- [Data Operations](#data-operations)
+- [With Quart Application](#with-quart)
+- [Other Replenish](#other)
 
 Using [helo](https://github.com/at7h/helo), first, you should to import `helo` and instantiate a global variable with `helo.G`, assuming that it is called `db`:
 
@@ -80,7 +87,7 @@ The model declaration only defines the mapping relationship between the model an
 >>> await db.bind('mysql://user:pwd@localhost:3306/helo')
 ```
 
-Or：
+Or by kwargs：
 
 ```py
 >>> await db.bind(user='user', password='pwd', db='helo')
@@ -96,7 +103,7 @@ If you set the environment variable `HELO_DATABASE_URL`, you can:
 
 > If you want to customize the key, you can: 
 > ```py
->  db = helo.G(env_key="your env key")
+>  db = helo.G(env_key="YOUR_ENV_KEY")
 > ```
 
 ```py
@@ -125,9 +132,14 @@ In a small script, you can use `db.binder` to automatically process the context:
 ...     pass
 ```
 
-# Create Table
+# Data Operations
 
-After getting a connection to the database, we can creating tables in the database:
+After the connection with the database is established, we need to create tables in the database for the convenience of data operation.
+
+In application, the design, creation and maintenance of database tables are separate and need to be managed by DBA.
+Of course, helo also provides basic DDL support.
+
+Let's create them in the database:
 
 ```py
 >>> await db.create_tables([User, Employee, Post])
@@ -140,7 +152,11 @@ In a project, we usually put all the model definitions in a single module. Assum
 >>> await db.create_all(models)
 ```
 
-# Data Operations
+You can also use the `create` method of `Model` to create it:
+
+```py
+>>> await User.create()
+```
 
 [Helo](https://github.com/at7h/helo) provides the basic ability to operations data in the database, supports rich combination of logical operation expressions. You can easily complete expressive queries to achieve the ability to build SQL statements through object-oriented APIs.
 
@@ -148,7 +164,7 @@ The following example is the basic CRUD(Create, Retrieve, Update and Delete) ope
 
 ## Create
 
-With [helo](https://github.com/at7h/helo) you have a variety of ways to insert data. Let's start by creating a User object:
+With [helo](https://github.com/at7h/helo) you have a variety of ways to insert data. Let's start by creating a `User` object:
 
 ```py
 user = User(name='at7h', password='1111')
@@ -250,14 +266,14 @@ To get multiple data, use the `mget` method:
 uid_list = [1, 2, 3]
 users = await User.mget(uid_list)
 print(users.count)  # 3
-print(users)  # [<User object> at 1, <User object> at 2, <User object> at 3]
+print(users)  # [<User object at 1>, <User object at 2>, <User object at 3>]
 # Specify columns
 users = await User.mget(uid_list, columns=[User.id, User.name])
 assert users[0].password is None
 
 # Or by query
 users = await User.mget((User.id < 2) | (User.name == 'mingz'))
-print(users)  # [<User object> at 1, <User object> at 3]
+print(users)  # [<User object at 1>, <User object at 3>]
 ```
 
 Similarly, the methods `get` and `mget` are also simple shortcuts to `select`, which are only suitable for scenarios where the known primary key or query condition is relatively simple. More often we need to using `select`.
@@ -268,7 +284,7 @@ Similarly, the methods `get` and `mget` are also simple shortcuts to `select`, w
 users = await User.select().order_by(
     User.id.desc()
 ).limit(3).offset(2).all()
-print(users) # [<User object> at 5, <User object> at 4, <User object> at 3]
+print(users) # [<User object at 5>, <User object at 4>, <User object at 3>]
 ```
 
 > The method `all()` and the following `get()`, `first()`, `rows()`, `paginate()` etc. are similar to the `do()` above, it is used to execute this query. Don't forget it.
@@ -304,7 +320,7 @@ users = await User.select().where(
         )
     )
 ).paginate(1, 10)
-print(users)  # [<User object> at 1]
+print(users)  # [<User object at 1>]
 ```
 
 For another example, we want to know how many articles each user wrote:
@@ -379,7 +395,7 @@ ret = await Post.delete().where(
 ).do()
 ```
 
-> Note: Never forget the `where` clause, unless you want to truncate the whole table 😟!
+> Note: Never forget the `where` clause, unless you want to truncate the whole table 😟 !
 
 ## Replace
 
@@ -420,7 +436,7 @@ $ curl http://127.0.0.1:5000/api/users
 [{"email":"g@test.com","id":1,"name":"at7h","password":"xxxx"}]
 ```
 
-# Replenish
+# Other
 
 ## Model Iteration
 
@@ -429,18 +445,18 @@ Both `Model` and `Select` in [Helo](https://github.com/at7h/helo) support iterat
 ```py
 async for post in Post:
     print(post)
-# <Post object> at 1
-# <Post object> at 2
-# <Post object> at 3
-# <Post object> at 4
+# <Post object at 1>
+# <Post object at 2>
+# <Post object at 3>
+# <Post object at 4>
 
 users = User.select().where(User.id < 5).order_by(User.id.desc())
 async for user in users:
     print(user)
-# <User object> at 4
-# <User object> at 3
-# <User object> at 2
-# <User object> at 1
+# <User object at 4>
+# <User object at 3>
+# <User object at 2>
+# <User object at 1>
 ```
 
 ## Row Type
@@ -512,4 +528,3 @@ This is the end of this quick start guide, if you are interested, you can follow
 **Everyone is welcome to use it. If you have any questions, please feel free to communicate with me. You can give any issues or suggestions in any way.**
 
 Thanks 🤝
-
