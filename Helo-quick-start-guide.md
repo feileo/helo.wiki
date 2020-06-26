@@ -18,7 +18,11 @@ This guide will cover the following:
 - [With Quart Application](#with-quart)
 - [Other Replenish](#other)
 
+# Starting
+
 Using [helo](https://github.com/at7h/helo), first, you should to import `helo` and instantiate a global variable with `helo.G`, assuming that it is called `db`:
+
+> Of course, in advance, you've got helo installed, If not, see the [installation](https://github.com/at7h/helo/wiki#installation).
 
 ```py
 import helo
@@ -528,3 +532,4 @@ This is the end of this quick start guide, if you are interested, you can follow
 **Everyone is welcome to use it. If you have any questions, please feel free to communicate with me. You can give any issues or suggestions in any way.**
 
 Thanks 🤝
+
