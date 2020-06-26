@@ -14,7 +14,7 @@
 - [模型声明](#模型声明)
 - [建立连接](#建立连接)
 - [数据操作](#数据操作)
-- [在 [quart](https://github.com/pgjones/quart) 应用中使用 helo](#quart-应用)
+- [在 quart 应用中使用 helo](#quart-应用)
 - [其他补充](#其他)
 
 使用 [helo](https://github.com/at7h/helo) 第一步通常应该引入 `helo` 并使用 `helo.G` 实例化一个全局变量，假定称其为 `db`:
