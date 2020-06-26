@@ -4,11 +4,18 @@
 
 * 支持的版本: Python 3.7+
 * 目前仅支持 MySQL, 版本 5.7+
-* 与 web 框架的结合:
-  - [quart](https://github.com/pgjones/quart), 参见 [quart 项目](#quart-项目)
+* 与 web 框架的结合，目前支持:
+  - [quart](https://github.com/pgjones/quart)
 * 目前不支持表关系操作
 
 > 请注意：使用异步 ORM 并不完全意味着可以使你的应用变快，而且有可能会使你的应用变得复杂。继续之前，你可以先阅读下 SQLAlchemy 的作者 Mike Bayer 的 [这篇博客文章](https://techspot.zzzeek.org/2015/02/15/asynchronous-python-and-databases/)。
+
+本篇上手指南将覆盖以下几点:
+- [模型声明](#模型声明)
+- [建立连接](#建立连接)
+- [数据操作](#数据操作)
+- [在 [quart](https://github.com/pgjones/quart) 应用中使用 helo](#quart-应用)
+- [其他补充](#其他)
 
 使用 [helo](https://github.com/at7h/helo) 第一步通常应该引入 `helo` 并使用 `helo.G` 实例化一个全局变量，假定称其为 `db`:
 
@@ -80,7 +87,7 @@ class Meta:
 >>> await db.bind('mysql://user:pwd@localhost:3306/helo')
 ```
 
-或者：
+或者传递配置参数：
 
 ```py
 >>> await db.bind(user='user', password='pwd', db='helo')
@@ -94,7 +101,7 @@ class Meta:
 
 > 如果你想自定义 KEY 的值，可以在初始化 `db` 时通过 `env_key` 参数来设置
 > ```py
->  db = helo.G(env_key="your env key")
+>  db = helo.G(env_key="YOUR_ENV_KEY")
 > ```
 
 `bind` 实际上为我们创建了一个数据库连接池：
@@ -125,9 +132,14 @@ class Meta:
 ...     pass
 ```
 
-# 建表
+# 数据操作
 
-与数据库建立了连接之后，我们就可以在数据库创建我们的表了：
+与数据库建立了连接之后，我们需要在数据库创建我们的表，以便于接下来进行数据的操作。
+
+在真正的应用中，数据库表的设计创建与维护是单独分开，需由专门的 DBA 来管理的。
+当然 helo 也提供了基础的 DDL 支持。
+
+下面我们在数据库创建它们：
 
 ```py
 >>> await db.create_tables([User, Employee, Post])
@@ -140,7 +152,11 @@ class Meta:
 >>> await db.create_all(models)
 ```
 
-# 数据操作
+当然你也可以使用 `Model` 的方法来单独创建:
+
+```py
+>>> await User.create()
+```
 
 [Helo](https://github.com/at7h/helo) 提供了基本的操作数据库中数据的能力，支持丰富的可组合的逻辑运算表达，你可以轻松的完成富有表达力的 queries，以实现通过对象化的 API 来构建你想要的 SQL 语句(DML 和 DQL)的能力。
 
@@ -250,14 +266,14 @@ assert (await User.get(User.name == user.name)) == user
 uid_list = [1, 2, 3]
 users = await User.mget(uid_list)
 print(users.count)  # 3
-print(users)  # [<User object> at 1, <User object> at 2, <User object> at 3]
+print(users)  # [<User object at 1>, <User object at 2>, <User object at 3>]
 # Specify columns
 users = await User.mget(uid_list, columns=[User.id, User.name])
 assert users[0].password is None
 
 # Or by query
 users = await User.mget((User.id < 2) | (User.name == 'mingz'))
-print(users)  # [<User object> at 1, <User object> at 3]
+print(users)  # [<User object at 1>, <User object at 3>]
 ```
 
 同样的，方法 `get` 和 `mget` 也是 `select` 的简单快捷版本，其只适合于已知主键或查询条件比较简单的场景，更多的时候我们还是需要使用 `select`。
@@ -268,7 +284,7 @@ print(users)  # [<User object> at 1, <User object> at 3]
 users = await User.select().order_by(
     User.id.desc()
 ).limit(3).offset(2).all()
-print(users) # [<User object> at 5, <User object> at 4, <User object> at 3]
+print(users) # [<User object at 5>, <User object at 4>, <User object at 3>]
 ```
 
 >方法 `all()` 以及下面提到的 `get()`, `first()`, `rows()`, `paginate()` 等方法类似于上面提到的 `do()`，都用于驱动执行此次查询，不要忘了哦。
@@ -304,7 +320,7 @@ users = await User.select().where(
         )
     )
 ).paginate(1, 10)
-print(users)  # [<User object> at 1]
+print(users)  # [<User object at 1>]
 ```
 
 再比如我们想知道每个用户都写了多少篇文章：
@@ -385,7 +401,7 @@ ret = await Post.delete().where(
 另外，[helo](https://github.com/at7h/helo) 支持 MySQL `REPLACE` 语句，提供了 `replace` 和 `mreplace` 两个方法，其用法与 `insert` 和 `minsert` 类似。当然，在使用它们之前你需要了解 MySQL `REPLACE` 语句的工作原理。
 
 
-# Quart 项目
+# Quart 应用
 
 如果你正在使用 [quart](https://github.com/pgjones/quart), 一个最小的应用示例是:
 
@@ -420,7 +436,7 @@ $ curl http://127.0.0.1:5000/api/users
 [{"email":"g@test.com","id":1,"name":"at7h","password":"xxxx"}]
 ```
 
-# 补充
+# 其他
 
 ## Model Iteration
 
@@ -429,18 +445,18 @@ $ curl http://127.0.0.1:5000/api/users
 ```py
 async for post in Post:
     print(post)
-# <Post object> at 1
-# <Post object> at 2
-# <Post object> at 3
-# <Post object> at 4
+# <Post object at 1>
+# <Post object at 2>
+# <Post object at 3>
+# <Post object at 4>
 
 users = User.select().where(User.id < 5).order_by(User.id.desc())
 async for user in users:
     print(user)
-# <User object> at 4
-# <User object> at 3
-# <User object> at 2
-# <User object> at 1
+# <User object at 4>
+# <User object at 3>
+# <User object at 2>
+# <User object at 1>
 ```
 
 ## Row Type
@@ -508,4 +524,3 @@ SELECT `t1`.`name`, COUNT(1) AS `posts` FROM `user` AS `t1` LEFT JOIN `post` AS 
 **十分欢迎大家的使用，问题可随时与我交流，欢迎以任何形式提出任何问题或建议。**
 
 感谢 🤝
-
