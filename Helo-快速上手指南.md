@@ -14,7 +14,7 @@
 - [模型声明](#模型声明)
 - [建立连接](#建立连接)
 - [数据操作](#数据操作)
-- [在 quart 应用中使用 helo](#quart-应用)
+- [在 Quart 应用中使用 helo](#quart-应用)
 - [其他补充](#其他)
 
 使用 [helo](https://github.com/at7h/helo) 第一步通常应该引入 `helo` 并使用 `helo.G` 实例化一个全局变量，假定称其为 `db`:
@@ -152,7 +152,7 @@ class Meta:
 >>> await db.create_all(models)
 ```
 
-当然你也可以使用 `Model` 的方法来单独创建:
+当然你也可以使用 `Model` 的 `create` 方法来单独创建:
 
 ```py
 >>> await User.create()
@@ -164,7 +164,7 @@ class Meta:
 
 ## 增
 
-使用 [helo](https://github.com/at7h/helo) 你可以有多种插入数据的方式选择，我们从创建一个 User 对象开始:
+使用 [helo](https://github.com/at7h/helo) 你可以有多种插入数据的方式选择，我们从创建一个 `User` 对象开始:
 
 ```py
 user = User(name='at7h', password='1111')
@@ -394,7 +394,7 @@ ret = await Post.delete().where(
 ).do()
 ```
 
->请注意： 永远不要忘记写 `where` 子句，是不是整个表都不想要了 😟？
+>请注意： 永远不要忘记写 `where` 子句，是不是整个表都不想要了 😟 ？
 
 ## Replace
 
