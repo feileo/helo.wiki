@@ -17,7 +17,11 @@
 - [在 Quart 应用中使用 helo](#quart-应用)
 - [其他补充](#其他)
 
+# 开始使用
+
 使用 [helo](https://github.com/at7h/helo) 第一步通常应该引入 `helo` 并使用 `helo.G` 实例化一个全局变量，假定称其为 `db`:
+
+> 当然，提前是你已经[获取安装](https://github.com/at7h/helo/wiki#installation)了 helo。
 
 ```py
 import helo
