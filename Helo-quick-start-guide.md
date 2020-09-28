@@ -1,4 +1,4 @@
-![helo's logo](http://cdn.at7h.com/helo.png "helo's logo")
+![helo's logo](http://cdn.at7h.com/helo.png?t=0 "helo's logo")
 
 **Helo** is a simple and small low-level asynchronous ORM using Python [asyncio]([asyncio](https://docs.python.org/3.7/library/asyncio.html)).
 
