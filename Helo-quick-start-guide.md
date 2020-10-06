@@ -140,8 +140,7 @@ In a small script, you can use `db.binder` to automatically process the context:
 
 After the connection with the database is established, we need to create tables in the database for the convenience of data operation.
 
-In application, the design, creation and maintenance of database tables are separate and need to be managed by DBA.
-Of course, helo also provides basic DDL support.
+In application, the design, creation and maintenance of database tables are separated, and usually managed by special DBA. Of course, helo also provides basic DDL support.
 
 Let's create them in the database:
 
