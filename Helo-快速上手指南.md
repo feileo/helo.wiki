@@ -80,8 +80,7 @@ class Meta:
     comment = 'table comment'
 ```
 
-其中 `table_name` 默认为 model 类名的 [snake_case](https://en.wikipedia.org/wiki/Snake_case) 风格名称，`engine` 默认为 `InnoDB`，
-`charset` 默认为 `utf8mb4`。
+其中 `table_name` 默认为 model 类名的 [snake_case](https://en.wikipedia.org/wiki/Snake_case) 风格名称，`engine` 默认为 `InnoDB`，`charset` 默认为 `utf8mb4`。
 
 # 建立连接
 
@@ -140,8 +139,7 @@ class Meta:
 
 与数据库建立了连接之后，我们需要在数据库创建我们的表，以便于接下来进行数据的操作。
 
-在真正的应用中，数据库表的设计创建与维护是单独分开，需由专门的 DBA 来管理的。
-当然 helo 也提供了基础的 DDL 支持。
+在真正的应用中，数据库表的设计创建与维护是单独分开，一般由专门的 DBA 来管理，当然 helo 也提供了基础的 DDL 支持。
 
 下面我们在数据库创建它们：
 
